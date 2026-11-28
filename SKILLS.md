@@ -10,13 +10,14 @@ package: senangwebs-photobooth
 ## Quick Reference
 
 - **Purpose**: Full-featured canvas-based image editor with layers, tools, and effects
-- **Entry**: `dist/swp.js`
+- **Entry**: `src/js/swp.js` → `dist/swp.js` (main), `dist/swp.min.js`, `dist/swp.css`, `dist/swp.min.css`
+- **Global**: `SWP`
 - **Dependencies**: `@bookklik/senangstart-icons`
-- **Scripts**: `npm run build`, `npm run dev`, `npm run start` (`npm test` is currently a placeholder)
+- **Scripts**: `npm test`, `npm run build`, `npm run dev`, `npm run start`
 
 ## Workflow
 
-Start in `C:\wamp64\www\sw-libraries\senangwebs-photobooth`. Read `README.md`, `package.json`, and touched source files. Match existing patterns, CSS prefix `swp-`. **Canvas library — verify visual output after changes.**
+Work from the repository root. Read `README.md`, `package.json`, and the source files you will touch before editing. Match existing patterns and the `swp-` CSS prefix. **Canvas library — verify visual output after changes.**
 
 ## HTML Data Attributes
 
@@ -74,6 +75,7 @@ The `ready` event is deferred to a microtask so callers can subscribe immediatel
 
 - Preserve backward compatibility for all sub-API method names and event types
 - Preserve the auto-init lifecycle: initialize once, track once, remove references on destroy, and allow re-initialization
+- Keep the `@version` comments in `src/css/swp.css`, `src/js/core/Canvas.js`, and `src/js/core/EventEmitter.js` in sync with `package.json`
 - Always visually verify canvas output after rendering changes
 - Test layer composition correctness with various blend modes
 - Check selection tool accuracy and clipboard behavior
@@ -83,5 +85,8 @@ The `ready` event is deferred to a microtask so callers can subscribe immediatel
 ```bash
 npm run build
 npm run start    # webpack serve for visual verification
-npm test         # placeholder; expected to fail until a test suite is added
 ```
+
+`npm test` is a placeholder that exits with an error; there is no unit test suite yet.
+
+Ask the user before running any unit tests, including scripts that run them, unless they have already allowed it in this session.
